@@ -1,0 +1,35 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Flash STM32 (Debug)",
+            "type": "shell",
+            "command": "/usr/local/STMicroelectronics/STM32Cube/STM32CubeProgrammer/bin/STM32_Programmer_CLI",
+            "args": [
+                "-c", "port=SWD", "reset=SWrst",
+                "-d", "${workspaceFolder}/build/Debug/${workspaceFolderBasename}.hex",
+                "-rst"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": false
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Flash STM32 (Release)",
+            "type": "shell",
+            "command": "/usr/local/STMicroelectronics/STM32Cube/STM32CubeProgrammer/bin/STM32_Programmer_CLI",
+            "args": [
+                "-c", "port=SWD", "reset=SWrst",
+                "-d", "${workspaceFolder}/build/Release/${workspaceFolderBasename}.hex",
+                "-rst"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": []
+        }
+    ]
+}
